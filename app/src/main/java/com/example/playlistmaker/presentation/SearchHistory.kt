@@ -1,9 +1,9 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.presentation
 
 import android.content.SharedPreferences
-import android.util.Log
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.example.playlistmaker.domain.entity.Track
+import com.example.playlistmaker.presentation.SearchActivity.Companion.TRACK_HISTORY_KEY
+import com.example.playlistmaker.presentation.SearchActivity.Companion.TRACK_HISTORY_SIZE
 import com.google.gson.Gson
 
 class SearchHistory(

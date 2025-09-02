@@ -1,4 +1,4 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.domain.entity
 
 import android.content.Context
 import android.os.Parcelable
@@ -29,4 +29,3 @@ data class Track(
     }
 
 }
-

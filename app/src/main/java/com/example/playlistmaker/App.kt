@@ -3,10 +3,7 @@ package com.example.playlistmaker
 import android.app.Application
 import android.content.SharedPreferences
 import android.content.res.Configuration
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import com.google.gson.Gson
-import kotlin.properties.Delegates
 
 private const val THEME_SWITCHER_KEY = "theme_switcher_key"
 private const val NEW_SWITCHER_KEY = "new_switcher_key"
@@ -19,7 +16,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         sharedPrefs = getSharedPreferences(THEME_SWITCHER_KEY, MODE_PRIVATE)
-        if(sharedPrefs.contains(NEW_SWITCHER_KEY)){
+        if (sharedPrefs.contains(NEW_SWITCHER_KEY)) {
             switchTheme(readSwitchTheme())
         }
     }

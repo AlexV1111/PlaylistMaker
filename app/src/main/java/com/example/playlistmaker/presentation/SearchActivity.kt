@@ -1,4 +1,4 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.presentation
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -7,7 +7,6 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -16,26 +15,31 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.playlistmaker.R
+import com.example.playlistmaker.data.api.ITunesApi
 import com.example.playlistmaker.databinding.ActivitySearchBinding
+import com.example.playlistmaker.domain.entity.Track
+import com.example.playlistmaker.presentation.adapter.AdapterTrack
+import com.example.playlistmaker.presentation.adapter.OnItemClickListener
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-const val TRACK_HISTORY_KEY = "track_history_key"
-const val TRACK_HISTORY_SIZE = 10
-const val SEARCH_DEBOUNCE_DELAY = 2000L
-
-class SearchActivity : AppCompatActivity() {
+class SearchActivity(): AppCompatActivity() {
 
     private var inputText: String = DEFAULT_TEXT
 
     companion object {
+
+        const val TRACK_HISTORY_KEY = "track_history_key"
+        const val TRACK_HISTORY_SIZE = 10
+        const val SEARCH_DEBOUNCE_DELAY = 2000L
+
         const val INPUT_TEXT = "INPUT_TEXT"
         const val DEFAULT_TEXT = ""
     }
